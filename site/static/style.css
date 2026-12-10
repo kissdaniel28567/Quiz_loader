@@ -107,7 +107,6 @@ h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: #0f172a; }
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
-.option-section-title { margin-top: 1.5rem; }
 .empty {
   background: var(--card-bg);
   border: 1px dashed var(--border);
