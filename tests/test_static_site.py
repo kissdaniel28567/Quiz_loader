@@ -15,7 +15,7 @@ class StaticSiteBuildTests(unittest.TestCase):
             manifest = json.loads((output / "datasets" / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(
                 {item["slug"] for item in manifest},
-                {"deep_learning_foundations", "theory_test_1"},
+                {"deep_learning_foundations", "quiz_2", "theory_test_1"},
             )
             deep_learning = next(
                 item for item in manifest if item["slug"] == "deep_learning_foundations"
