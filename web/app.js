@@ -1,7 +1,15 @@
 "use strict";
 
 const app = document.getElementById("app");
-const state = { datasets: [], dataset: null, index: 0, records: [], phase: "answer" };
+const state = {
+  datasets: [],
+  dataset: null,
+  originalDataset: null,
+  optionMode: "shuffle",
+  index: 0,
+  records: [],
+  phase: "answer",
+};
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -39,6 +47,26 @@ function addRules(header) {
   header.append(rules);
 }
 
+function shuffledOptions(options) {
+  const shuffled = [...options];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+  }
+  return shuffled;
+}
+
+function prepareDataset(dataset) {
+  if (state.optionMode === "first") return dataset;
+  return {
+    ...dataset,
+    questions: dataset.questions.map((question) => ({
+      ...question,
+      options: shuffledOptions(question.options),
+    })),
+  };
+}
+
 function renderHome() {
   state.dataset = null;
   const header = element("header");
@@ -73,11 +101,36 @@ function renderHome() {
       list.append(card);
     });
     section.append(list);
+    section.append(element("h2", "section-title option-section-title", "Answer options"));
+    section.append(element("p", "subtitle section-intro", "Choose how the options should be ordered."));
+    const optionModes = element("div", "dataset-list");
+    [
+      ["shuffle", "Shuffle options", "Randomize the answer order for every question."],
+      ["first", "First is always right", "Keep the original option order."],
+    ].forEach(([value, title, description]) => {
+      const card = element("label", "question-card dataset-card");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "optionMode";
+      radio.value = value;
+      radio.checked = state.optionMode === value;
+      radio.addEventListener("change", () => {
+        if (radio.checked) state.optionMode = value;
+      });
+      const details = document.createElement("span");
+      details.append(multiline(element("h2"), title));
+      details.append(multiline(element("p", "subtitle"), description));
+      card.append(radio, details);
+      optionModes.append(card);
+    });
+    section.append(optionModes);
     section.append(element("p", "upload-help",
       "To add or replace a quiz, add its JSON file to the repository's datasets/ folder and publish again."));
     const controls = element("div", "btn-container");
     controls.append(button("Try quiz", "btn-submit", () => {
       const selected = app.querySelector('input[name="dataset"]:checked');
+      const selectedMode = app.querySelector('input[name="optionMode"]:checked');
+      if (selectedMode) state.optionMode = selectedMode.value;
       const dataset = state.datasets.find((item) => item.slug === selected?.value);
       if (dataset) startQuiz(dataset);
     }));
@@ -90,7 +143,8 @@ async function startQuiz(summary) {
   try {
     const response = await fetch(`datasets/${encodeURIComponent(summary.slug)}.json`);
     if (!response.ok) throw new Error(`Could not load ${summary.slug}.json (HTTP ${response.status}).`);
-    state.dataset = await response.json();
+    state.originalDataset = await response.json();
+    state.dataset = prepareDataset(state.originalDataset);
     state.index = 0;
     state.records = [];
     state.phase = "answer";
@@ -289,6 +343,7 @@ function renderSummary() {
   const controls = element("div", "btn-container");
   controls.append(
     button("Retake Quiz", "btn-reset", () => {
+      if (state.originalDataset) state.dataset = prepareDataset(state.originalDataset);
       state.index = 0;
       state.records = [];
       state.phase = "answer";
