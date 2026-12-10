@@ -1,0 +1,669 @@
+{
+  "title": "Quiz 2: Deep Learning, NLP, and Unsupervised Learning",
+  "subtitle": "Practice questions based on the Quiz 2 study guide",
+  "questions": [
+    {
+      "id": "1",
+      "title": "Regression metrics",
+      "text": "Which metric measures the mean squared differences between predicted and target values?",
+      "options": [
+        {"id": "A", "text": "Mean Squared Error"},
+        {"id": "B", "text": "Precision"},
+        {"id": "C", "text": "Recall"},
+        {"id": "D", "text": "Accuracy"}
+      ],
+      "correct": ["A"],
+      "explanation": "MSE averages the squared prediction errors and is commonly used for regression."
+    },
+    {
+      "id": "2",
+      "title": "Purpose of data augmentation",
+      "text": "What is the main purpose of data augmentation?",
+      "options": [
+        {"id": "A", "text": "To artificially expand the training set and improve generalization"},
+        {"id": "B", "text": "To increase the number of test examples without retraining"},
+        {"id": "C", "text": "To replace model validation"},
+        {"id": "D", "text": "To remove all noise from the original dataset"}
+      ],
+      "correct": ["A"],
+      "explanation": "Augmentation creates transformed training examples so the model learns more robust representations."
+    },
+    {
+      "id": "3",
+      "title": "Data augmentation by domain",
+      "text": "Which statement about augmentation is TRUE?",
+      "options": [
+        {"id": "A", "text": "Transformations must preserve the semantic meaning of the label"},
+        {"id": "B", "text": "Augmentation should only be applied to validation data"},
+        {"id": "C", "text": "Every geometric transform is safe for every image label"},
+        {"id": "D", "text": "Tabular data should never be augmented"}
+      ],
+      "correct": ["A"],
+      "explanation": "Augmentation should introduce plausible variations without changing the meaning of a training example's label."
+    },
+    {
+      "id": "4",
+      "title": "Input noise",
+      "text": "How can input noise act as regularization?",
+      "options": [
+        {"id": "A", "text": "It can force the model to learn representations robust to small perturbations"},
+        {"id": "B", "text": "It eliminates the need for a validation set"},
+        {"id": "C", "text": "It always increases training labels"},
+        {"id": "D", "text": "It removes all overfitting immediately"}
+      ],
+      "correct": ["A"],
+      "explanation": "Noise-based training encourages robustness and can reduce overfitting to exact training inputs."
+    },
+    {
+      "id": "5",
+      "title": "Dropout",
+      "text": "What does dropout do during neural-network training?",
+      "options": [
+        {"id": "A", "text": "It randomly deactivates features or units"},
+        {"id": "B", "text": "It removes all units from the network permanently"},
+        {"id": "C", "text": "It freezes every learned weight"},
+        {"id": "D", "text": "It scales the test labels"}
+      ],
+      "correct": ["A"],
+      "explanation": "Dropout randomly disables activations during a training forward pass, acting as regularization."
+    },
+    {
+      "id": "6",
+      "title": "MLPs versus CNNs for images",
+      "text": "Why are MLPs poorly suited to high-resolution images compared with CNNs?",
+      "options": [
+        {"id": "A", "text": "They lose spatial structure and can require excessive parameters"},
+        {"id": "B", "text": "They cannot process numerical inputs"},
+        {"id": "C", "text": "They do not support nonlinear activation functions"},
+        {"id": "D", "text": "They require no learnable parameters"}
+      ],
+      "correct": ["A"],
+      "explanation": "Flattening an image destroys useful spatial organization, and dense connections produce many parameters."
+    },
+    {
+      "id": "7",
+      "title": "1D convolution",
+      "text": "A 1D convolution combines an input with a learnable filter. What property does a convolutional filter provide?",
+      "options": [
+        {"id": "A", "text": "Local weight sharing across positions"},
+        {"id": "B", "text": "A separate weight for every input position"},
+        {"id": "C", "text": "No dependence on neighboring values"},
+        {"id": "D", "text": "A fixed output independent of the input"}
+      ],
+      "correct": ["A"],
+      "explanation": "Convolution applies a small learnable filter across positions, sharing weights and detecting local patterns."
+    },
+    {
+      "id": "8",
+      "title": "Convolution output dimensions",
+      "text": "Which factors determine the spatial output size of a convolution or pooling layer?",
+      "options": [
+        {"id": "A", "text": "Input size, kernel size, padding, and stride"},
+        {"id": "B", "text": "Only the number of output channels"},
+        {"id": "C", "text": "Only the learning rate"},
+        {"id": "D", "text": "Only the number of training examples"}
+      ],
+      "correct": ["A"],
+      "explanation": "Spatial dimensions depend on input size and kernel geometry, including padding and stride."
+    },
+    {
+      "id": "9",
+      "title": "Convolution versus cross-correlation",
+      "text": "How does true convolution differ from the cross-correlation operation commonly used in neural-network libraries?",
+      "options": [
+        {"id": "A", "text": "True convolution flips the kernel; cross-correlation does not"},
+        {"id": "B", "text": "True convolution has no parameters"},
+        {"id": "C", "text": "Cross-correlation cannot share weights"},
+        {"id": "D", "text": "There is no difference in all settings"}
+      ],
+      "correct": ["A"],
+      "explanation": "The mathematical convolution reverses the kernel, while standard deep-learning convolution implementations usually use cross-correlation."
+    },
+    {
+      "id": "10",
+      "title": "Pooling",
+      "text": "What is the purpose of max pooling or average pooling?",
+      "options": [
+        {"id": "A", "text": "To downsample feature maps and add local invariance"},
+        {"id": "B", "text": "To increase every spatial dimension"},
+        {"id": "C", "text": "To add new class labels"},
+        {"id": "D", "text": "To replace the activation function"}
+      ],
+      "correct": ["A"],
+      "explanation": "Pooling summarizes local regions and reduces spatial resolution."
+    },
+    {
+      "id": "11",
+      "title": "Invariance and equivariance",
+      "text": "Which statement correctly distinguishes translation equivariance from translation invariance?",
+      "options": [
+        {"id": "A", "text": "Equivariant convolution moves feature responses with the input; pooling can add local invariance"},
+        {"id": "B", "text": "Equivariance means the output is identical for every translation"},
+        {"id": "C", "text": "Invariance means feature locations always move with the object"},
+        {"id": "D", "text": "The terms are mathematically identical"}
+      ],
+      "correct": ["A"],
+      "explanation": "Convolution is approximately translation equivariant: shifts in the input produce corresponding shifts in feature maps."
+    },
+    {
+      "id": "12",
+      "title": "Classic CNN architecture",
+      "text": "What is the typical structure of a classic CNN?",
+      "options": [
+        {"id": "A", "text": "Convolution and pooling stages followed by fully connected layers"},
+        {"id": "B", "text": "Only a sequence of fully connected layers"},
+        {"id": "C", "text": "Only recurrent layers"},
+        {"id": "D", "text": "An encoder and decoder with no feature extraction"}
+      ],
+      "correct": ["A"],
+      "explanation": "Classic CNNs extract spatial features through convolution/pooling, then flatten features for classification or regression."
+    },
+    {
+      "id": "13",
+      "title": "Vanishing gradients",
+      "text": "What causes vanishing gradients in deep networks?",
+      "options": [
+        {"id": "A", "text": "Repeated multiplication of small derivatives during backpropagation"},
+        {"id": "B", "text": "Using too large a training batch"},
+        {"id": "C", "text": "Having too few trainable parameters"},
+        {"id": "D", "text": "Applying dropout only at inference"}
+      ],
+      "correct": ["A"],
+      "explanation": "Gradients can shrink exponentially as they propagate through many layers or saturated activations."
+    },
+    {
+      "id": "14",
+      "title": "Sigmoid saturation",
+      "text": "Why can sigmoid activation contribute to vanishing gradients?",
+      "options": [
+        {"id": "A", "text": "Its derivative becomes small for large positive or negative inputs"},
+        {"id": "B", "text": "It has no derivative"},
+        {"id": "C", "text": "It produces values outside [0, 1]"},
+        {"id": "D", "text": "It is not differentiable"}
+      ],
+      "correct": ["A"],
+      "explanation": "Sigmoid derivatives become close to zero in saturated regions, multiplying away gradients."
+    },
+    {
+      "id": "15",
+      "title": "Batch Normalization",
+      "text": "What does Batch Normalization do to activations?",
+      "options": [
+        {"id": "A", "text": "Normalizes mini-batch values, then applies learnable scale and shift"},
+        {"id": "B", "text": "Randomly deletes units during training"},
+        {"id": "C", "text": "Normalizes only the input labels"},
+        {"id": "D", "text": "Replaces the optimizer"}
+      ],
+      "correct": ["A"],
+      "explanation": "Batch Normalization uses batch statistics and affine parameters gamma and beta."
+    },
+    {
+      "id": "16",
+      "title": "Residual network",
+      "text": "What is the key idea of a residual block?",
+      "options": [
+        {"id": "A", "text": "Add the block input directly to the block's transformed output"},
+        {"id": "B", "text": "Multiply every layer by zero"},
+        {"id": "C", "text": "Remove skip connections"},
+        {"id": "D", "text": "Use one fixed weight for all layers"}
+      ],
+      "correct": ["A"],
+      "explanation": "A residual block learns F(x) and outputs F(x) + x, creating a direct gradient path."
+    },
+    {
+      "id": "17",
+      "title": "Residual identity shortcut",
+      "text": "In a residual block, why can an identity shortcut help gradient flow?",
+      "options": [
+        {"id": "A", "text": "It contributes a derivative of 1 in the backpropagation chain"},
+        {"id": "B", "text": "It removes every nonlinear activation"},
+        {"id": "C", "text": "It guarantees zero loss"},
+        {"id": "D", "text": "It prevents parameter updates"}
+      ],
+      "correct": ["A"],
+      "explanation": "The identity term provides a direct gradient highway independent of the derivative of stacked transformations."
+    },
+    {
+      "id": "18",
+      "title": "Residual projection",
+      "text": "When is a projection shortcut needed in a residual block?",
+      "options": [
+        {"id": "A", "text": "When input and output dimensions differ"},
+        {"id": "B", "text": "Whenever Batch Normalization is present"},
+        {"id": "C", "text": "Only during inference"},
+        {"id": "D", "text": "Never in convolutional residual networks"}
+      ],
+      "correct": ["A"],
+      "explanation": "A learnable projection maps the shortcut to the output shape when dimensions are mismatched."
+    },
+    {
+      "id": "19",
+      "title": "Transfer learning",
+      "text": "What is the main benefit of transfer learning?",
+      "options": [
+        {"id": "A", "text": "Reusing useful pretrained representations reduces data and training needs"},
+        {"id": "B", "text": "It removes the need for a target task"},
+        {"id": "C", "text": "It makes every pretrained weight untrainable"},
+        {"id": "D", "text": "It prevents any fine-tuning"}
+      ],
+      "correct": ["A"],
+      "explanation": "Pretrained weights provide a useful starting representation, especially for related tasks or small datasets."
+    },
+    {
+      "id": "20",
+      "title": "Weight freezing",
+      "text": "In PyTorch-style transfer learning, how are pretrained weights commonly frozen?",
+      "options": [
+        {"id": "A", "text": "Set requires_grad=False for their parameters"},
+        {"id": "B", "text": "Delete them from the model"},
+        {"id": "C", "text": "Set the optimizer learning rate to zero"},
+        {"id": "D", "text": "Move them to the CPU after every batch"}
+      ],
+      "correct": ["A"],
+      "explanation": "Setting requires_grad=False keeps parameters unchanged while gradients for other parameters are trained."
+    },
+    {
+      "id": "21",
+      "title": "Vanilla RNN",
+      "text": "How does a vanilla RNN update its hidden state?",
+      "options": [
+        {"id": "A", "text": "It combines the current input and previous hidden state"},
+        {"id": "B", "text": "It replaces the hidden state with the final label"},
+        {"id": "C", "text": "It uses no previous time-step information"},
+        {"id": "D", "text": "It processes only the longest sequence"}
+      ],
+      "correct": ["A"],
+      "explanation": "A recurrent update uses an input at time t together with the previous hidden state h_(t-1)."
+    },
+    {
+      "id": "22",
+      "title": "RNN parameter scaling",
+      "text": "How do RNN parameters and computation scale with sequence length?",
+      "options": [
+        {"id": "A", "text": "Parameters stay fixed; computation grows linearly with sequence length"},
+        {"id": "B", "text": "Both parameters and computation stay constant"},
+        {"id": "C", "text": "Parameters grow quadratically"},
+        {"id": "D", "text": "Computation is independent of sequence length"}
+      ],
+      "correct": ["A"],
+      "explanation": "The same recurrent weights are reused across steps, while computation adds one step per sequence item."
+    },
+    {
+      "id": "23",
+      "title": "Sequence task types",
+      "text": "Which sequence task maps an entire input sequence to a single output?",
+      "options": [
+        {"id": "A", "text": "Many-to-one"},
+        {"id": "B", "text": "One-to-many"},
+        {"id": "C", "text": "Many-to-many with synchronized outputs"},
+        {"id": "D", "text": "One-to-one"}
+      ],
+      "correct": ["A"],
+      "explanation": "In many-to-one tasks, such as sequence classification, an input sequence produces one result."
+    },
+    {
+      "id": "24",
+      "title": "Sequence loss functions",
+      "text": "Which loss is appropriate for predicting a continuous value such as temperature at each time step?",
+      "options": [
+        {"id": "A", "text": "Mean Squared Error"},
+        {"id": "B", "text": "Categorical cross-entropy"},
+        {"id": "C", "text": "Binary accuracy"},
+        {"id": "D", "text": "Precision"}
+      ],
+      "correct": ["A"],
+      "explanation": "MSE is appropriate for continuous targets, while cross-entropy is used for categorical targets."
+    },
+    {
+      "id": "25",
+      "title": "Truncated BPTT",
+      "text": "What is the purpose of truncated backpropagation through time?",
+      "options": [
+        {"id": "A", "text": "Limit the backpropagation window to control memory and computation"},
+        {"id": "B", "text": "Remove all recurrent hidden states"},
+        {"id": "C", "text": "Stop the forward pass after one step"},
+        {"id": "D", "text": "Prevent every gradient update"}
+      ],
+      "correct": ["A"],
+      "explanation": "TBPTT divides long sequences into bounded chunks for practical training."
+    },
+    {
+      "id": "26",
+      "title": "EOS token",
+      "text": "What is the role of an end-of-sequence (EOS) token during generation?",
+      "options": [
+        {"id": "A", "text": "It signals that generation should stop"},
+        {"id": "B", "text": "It resets every learned weight"},
+        {"id": "C", "text": "It converts a sequence to an image"},
+        {"id": "D", "text": "It always marks the first input token"}
+      ],
+      "correct": ["A"],
+      "explanation": "EOS is emitted or detected to terminate autoregressive inference."
+    },
+    {
+      "id": "27",
+      "title": "Autoregressive generation",
+      "text": "What happens during autoregressive text generation?",
+      "options": [
+        {"id": "A", "text": "Previously generated tokens are fed back to produce the next token"},
+        {"id": "B", "text": "The complete output is sampled before any input is processed"},
+        {"id": "C", "text": "Every token is generated independently"},
+        {"id": "D", "text": "Training and inference use unrelated vocabularies"}
+      ],
+      "correct": ["A"],
+      "explanation": "At each step, the model conditions on prior context and samples or chooses the next token."
+    },
+    {
+      "id": "28",
+      "title": "Generation temperature",
+      "text": "What effect does a low temperature usually have on sampling?",
+      "options": [
+        {"id": "A", "text": "It makes the probability distribution sharper and outputs more deterministic"},
+        {"id": "B", "text": "It makes every token equally likely"},
+        {"id": "C", "text": "It removes the softmax from the model"},
+        {"id": "D", "text": "It always chooses a random token"}
+      ],
+      "correct": ["A"],
+      "explanation": "Lower temperature concentrates probability mass on high-scoring tokens."
+    },
+    {
+      "id": "29",
+      "title": "Encoder-decoder model",
+      "text": "How does an encoder-decoder architecture differ from a standard recurrent language model?",
+      "options": [
+        {"id": "A", "text": "It encodes an input sequence separately and decodes it into an output sequence"},
+        {"id": "B", "text": "It has no recurrent or attention components"},
+        {"id": "C", "text": "It cannot process variable-length sequences"},
+        {"id": "D", "text": "It uses only the output sequence as input"}
+      ],
+      "correct": ["A"],
+      "explanation": "Encoder-decoder models summarize or represent a source sequence before autoregressively generating a target sequence."
+    },
+    {
+      "id": "30",
+      "title": "LSTM gates",
+      "text": "What is a key advantage of an LSTM over a vanilla RNN?",
+      "options": [
+        {"id": "A", "text": "Gates and an additive cell state help preserve information over long ranges"},
+        {"id": "B", "text": "It has no parameters"},
+        {"id": "C", "text": "It cannot process sequences"},
+        {"id": "D", "text": "It performs no nonlinear operations"}
+      ],
+      "correct": ["A"],
+      "explanation": "The forget, input, and output gates regulate the LSTM cell state and improve long-range gradient flow."
+    },
+    {
+      "id": "31",
+      "title": "Attention versus RNN",
+      "text": "What advantage can attention provide compared with sequential RNN processing?",
+      "options": [
+        {"id": "A", "text": "It enables direct connections and parallel computation across sequence positions"},
+        {"id": "B", "text": "It eliminates the need for input representations"},
+        {"id": "C", "text": "It guarantees linear memory for all sequence lengths"},
+        {"id": "D", "text": "It makes sequence order unnecessary"}
+      ],
+      "correct": ["A"],
+      "explanation": "Attention compares positions directly and is highly parallelizable, avoiding strictly step-by-step recurrence."
+    },
+    {
+      "id": "32",
+      "title": "Seq2Seq attention shape",
+      "text": "In Seq2Seq attention, what does an attention weight typically represent?",
+      "options": [
+        {"id": "A", "text": "The relevance of a source position to the current target position"},
+        {"id": "B", "text": "The number of training examples"},
+        {"id": "C", "text": "The loss of the previous batch"},
+        {"id": "D", "text": "A fixed offset in each embedding"}
+      ],
+      "correct": ["A"],
+      "explanation": "Each attention weight indicates how strongly a decoder position attends to a source position."
+    },
+    {
+      "id": "33",
+      "title": "Self-attention",
+      "text": "In scaled dot-product self-attention, what operation follows QK^T?",
+      "options": [
+        {"id": "A", "text": "Scale the scores, apply softmax, and multiply by V"},
+        {"id": "B", "text": "Add the input labels directly"},
+        {"id": "C", "text": "Take the argmin of every row"},
+        {"id": "D", "text": "Flatten Q, K, and V"}
+      ],
+      "correct": ["A"],
+      "explanation": "The standard equation is softmax(QK^T / sqrt(d_k))V."
+    },
+    {
+      "id": "34",
+      "title": "Attention complexity",
+      "text": "What is the main computational cost of standard global attention?",
+      "options": [
+        {"id": "A", "text": "Quadratic time and memory with respect to sequence length"},
+        {"id": "B", "text": "Constant cost for every sequence length"},
+        {"id": "C", "text": "Linear memory but exponential time"},
+        {"id": "D", "text": "Logarithmic cost in every dimension"}
+      ],
+      "correct": ["A"],
+      "explanation": "A dense attention matrix contains pairwise scores for every pair of positions."
+    },
+    {
+      "id": "35",
+      "title": "Text representations",
+      "text": "What is a drawback of character-level text representation?",
+      "options": [
+        {"id": "A", "text": "Sequences become much longer"},
+        {"id": "B", "text": "The character vocabulary is always enormous"},
+        {"id": "C", "text": "Characters cannot be one-hot encoded"},
+        {"id": "D", "text": "Character-level models cannot learn spelling"}
+      ],
+      "correct": ["A"],
+      "explanation": "Character vocabularies are small, but a character sequence is longer than a word or subword sequence."
+    },
+    {
+      "id": "36",
+      "title": "Subword tokenization",
+      "text": "What problem does subword tokenization such as BPE address?",
+      "options": [
+        {"id": "A", "text": "It balances vocabulary size with handling rare and unseen words"},
+        {"id": "B", "text": "It removes every unknown token"},
+        {"id": "C", "text": "It replaces the model embedding layer"},
+        {"id": "D", "text": "It guarantees fixed sequence length"}
+      ],
+      "correct": ["A"],
+      "explanation": "Subwords allow rare words to be composed while keeping vocabulary and sequences manageable."
+    },
+    {
+      "id": "37",
+      "title": "Word embeddings",
+      "text": "What is the advantage of learned dense word embeddings over one-hot vectors?",
+      "options": [
+        {"id": "A", "text": "They are low-dimensional and capture semantic relationships"},
+        {"id": "B", "text": "They require no training"},
+        {"id": "C", "text": "They contain exactly one nonzero value"},
+        {"id": "D", "text": "They eliminate the need for a vocabulary"}
+      ],
+      "correct": ["A"],
+      "explanation": "Dense embeddings place semantically related words near one another in a compact vector space."
+    },
+    {
+      "id": "38",
+      "title": "Word2Vec Skip-gram",
+      "text": "What does the Skip-gram Word2Vec objective primarily predict?",
+      "options": [
+        {"id": "A", "text": "Context words from a center word"},
+        {"id": "B", "text": "A center word from all document classes"},
+        {"id": "C", "text": "Document lengths from words"},
+        {"id": "D", "text": "Pixel values from labels"}
+      ],
+      "correct": ["A"],
+      "explanation": "Skip-gram predicts surrounding context words for each center word."
+    },
+    {
+      "id": "39",
+      "title": "CBOW",
+      "text": "What does Continuous Bag-of-Words (CBOW) predict?",
+      "options": [
+        {"id": "A", "text": "A center word from its context words"},
+        {"id": "B", "text": "Every possible word in the full document"},
+        {"id": "C", "text": "The next character only"},
+        {"id": "D", "text": "A random context window"}
+      ],
+      "correct": ["A"],
+      "explanation": "CBOW aggregates nearby context words and predicts the center word."
+    },
+    {
+      "id": "40",
+      "title": "Negative sampling",
+      "text": "Why is negative sampling used in Word2Vec?",
+      "options": [
+        {"id": "A", "text": "It reduces the cost of updating all vocabulary words"},
+        {"id": "B", "text": "It removes positive word pairs"},
+        {"id": "C", "text": "It increases the output vocabulary size"},
+        {"id": "D", "text": "It eliminates embedding training"}
+      ],
+      "correct": ["A"],
+      "explanation": "Negative sampling approximates the softmax training objective by contrasting a few negative examples."
+    },
+    {
+      "id": "41",
+      "title": "Decoding embedding output",
+      "text": "How can a predicted embedding be converted back to a discrete vocabulary word?",
+      "options": [
+        {"id": "A", "text": "Compare it with vocabulary embeddings using cosine similarity or distance"},
+        {"id": "B", "text": "Apply argmax directly to the raw floating-point vector"},
+        {"id": "C", "text": "Use a random vocabulary index"},
+        {"id": "D", "text": "Convert it to one class label per dimension"}
+      ],
+      "correct": ["A"],
+      "explanation": "Nearest-neighbor search compares the predicted vector against the embedding matrix."
+    },
+    {
+      "id": "42",
+      "title": "Causal language modeling",
+      "text": "What is the objective of causal language modeling?",
+      "options": [
+        {"id": "A", "text": "Predict each next token from only preceding tokens"},
+        {"id": "B", "text": "Predict a randomly masked token using both directions"},
+        {"id": "C", "text": "Reconstruct a clean image"},
+        {"id": "D", "text": "Cluster unlabeled text"}
+      ],
+      "correct": ["A"],
+      "explanation": "Decoder-only language models are trained by next-token prediction under a causal mask."
+    },
+    {
+      "id": "43",
+      "title": "Masked language modeling",
+      "text": "What is the objective of masked language modeling?",
+      "options": [
+        {"id": "A", "text": "Predict masked tokens using surrounding bidirectional context"},
+        {"id": "B", "text": "Predict only the next token"},
+        {"id": "C", "text": "Generate a sequence from random noise"},
+        {"id": "D", "text": "Remove all stop words"}
+      ],
+      "correct": ["A"],
+      "explanation": "Masked language modeling hides selected tokens and trains an encoder to reconstruct them."
+    },
+    {
+      "id": "44",
+      "title": "Seq2Seq denoising",
+      "text": "What is sequence-to-sequence denoising pre-training?",
+      "options": [
+        {"id": "A", "text": "Generate a clean sequence from a corrupted input sequence"},
+        {"id": "B", "text": "Train only on labeled image masks"},
+        {"id": "C", "text": "Predict the entire input order randomly"},
+        {"id": "D", "text": "Cluster sequences without training"}
+      ],
+      "correct": ["A"],
+      "explanation": "Denoising pre-training corrupts text and trains a model to reconstruct the original sequence."
+    },
+    {
+      "id": "45",
+      "title": "Causal attention mask",
+      "text": "Why does a decoder-only Transformer need a causal attention mask?",
+      "options": [
+        {"id": "A", "text": "It prevents a position from attending to future tokens"},
+        {"id": "B", "text": "It hides all previous tokens"},
+        {"id": "C", "text": "It removes positional information"},
+        {"id": "D", "text": "It makes attention scores identical"}
+      ],
+      "correct": ["A"],
+      "explanation": "Causal masking ensures training only uses left context and cannot leak future-token labels."
+    },
+    {
+      "id": "46",
+      "title": "Unsupervised learning",
+      "text": "Which pair contains common unsupervised learning tasks?",
+      "options": [
+        {"id": "A", "text": "Clustering and dimensionality reduction"},
+        {"id": "B", "text": "Classification and regression"},
+        {"id": "C", "text": "Supervised denoising and reinforcement learning"},
+        {"id": "D", "text": "Segmentation and direct reward maximization"}
+      ],
+      "correct": ["A"],
+      "explanation": "Clustering and dimensionality reduction discover structure without ground-truth targets."
+    },
+    {
+      "id": "47",
+      "title": "Clustering ambiguity",
+      "text": "Why can clustering be ambiguous?",
+      "options": [
+        {"id": "A", "text": "There may be several valid definitions of clusters or similarity"},
+        {"id": "B", "text": "Clustering always has one exact target label"},
+        {"id": "C", "text": "Every distance measure is identical"},
+        {"id": "D", "text": "Unlabeled data contains no structure"}
+      ],
+      "correct": ["A"],
+      "explanation": "Without labels, cluster count and cluster boundaries often depend on assumptions and hyperparameters."
+    },
+    {
+      "id": "48",
+      "title": "Autoencoder",
+      "text": "What is the purpose of an autoencoder?",
+      "options": [
+        {"id": "A", "text": "Encode inputs into a latent representation and reconstruct them"},
+        {"id": "B", "text": "Predict future labels from supervised targets"},
+        {"id": "C", "text": "Generate random rewards"},
+        {"id": "D", "text": "Classify images with a softmax output"}
+      ],
+      "correct": ["A"],
+      "explanation": "Autoencoders learn an encoder and decoder by minimizing reconstruction error."
+    },
+    {
+      "id": "49",
+      "title": "Undercomplete autoencoder",
+      "text": "Why does an undercomplete latent bottleneck help an autoencoder?",
+      "options": [
+        {"id": "A", "text": "It restricts information capacity and discourages an identity mapping"},
+        {"id": "B", "text": "It guarantees reconstruction error is always zero"},
+        {"id": "C", "text": "It removes the encoder"},
+        {"id": "D", "text": "It doubles the input dimension"}
+      ],
+      "correct": ["A"],
+      "explanation": "A lower-dimensional latent space forces the model to retain useful compressed structure."
+    },
+    {
+      "id": "50",
+      "title": "Denoising autoencoder",
+      "text": "What target does a denoising autoencoder learn to reconstruct?",
+      "options": [
+        {"id": "A", "text": "The clean input from a corrupted input"},
+        {"id": "B", "text": "A random new input for every sample"},
+        {"id": "C", "text": "Only the class label"},
+        {"id": "D", "text": "The corruption mask itself"}
+      ],
+      "correct": ["A"],
+      "explanation": "Denoising autoencoders receive corrupted data but minimize reconstruction loss against clean data."
+    },
+    {
+      "id": "51",
+      "title": "Autoencoders for generation",
+      "text": "How can an autoencoder support generation of new samples?",
+      "options": [
+        {"id": "A", "text": "Sample or interpolate in the learned latent space and decode it"},
+        {"id": "B", "text": "Copy one training input exactly"},
+        {"id": "C", "text": "Use a supervised class label only"},
+        {"id": "D", "text": "Disable the decoder"}
+      ],
+      "correct": ["A"],
+      "explanation": "A decoder can map newly selected latent vectors into the input-data space."
+    }
+  ]
+}
