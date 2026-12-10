@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "deep_learning_foundations",
+    "title": "Deep Learning Foundations",
+    "subtitle": "Every question from the study guide: Lectures 1–6 and NumPy",
+    "question_count": 131
+  },
+  {
+    "slug": "quiz_2",
+    "title": "Quiz 2: Deep Learning, NLP, and Unsupervised Learning",
+    "subtitle": "Practice questions based on the Quiz 2 study guide",
+    "question_count": 51
+  },
+  {
+    "slug": "theory_test_1",
+    "title": "Theory Test 1 Practice Exam",
+    "subtitle": "Lectures 1–6 (Machine Learning & Deep Learning Basics) + NumPy Foundations",
+    "question_count": 11
+  }
+]
