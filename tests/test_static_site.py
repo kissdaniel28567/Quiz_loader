@@ -28,6 +28,8 @@ class StaticSiteBuildTests(unittest.TestCase):
             self.assertTrue((output / "index.html").is_file())
             self.assertTrue((output / "app.js").is_file())
             self.assertTrue((output / "static" / "style.css").is_file())
+            app_js = (output / "app.js").read_text(encoding="utf-8")
+            self.assertNotIn("`${option.id}. `", app_js)
 
 
 if __name__ == "__main__":

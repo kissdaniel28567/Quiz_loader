@@ -209,7 +209,6 @@ function renderQuestion() {
     checkbox.value = option.id;
     checkbox.disabled = state.phase === "revealed";
     const text = multiline(element("span"), option.text);
-    text.prepend(element("strong", "", `${option.id}. `));
     if (state.phase === "revealed") {
       const result = state.records[state.index];
       if (result.correct.includes(option.id)) row.classList.add("correct-opt");
@@ -320,7 +319,6 @@ function renderSummary() {
       if (record.correct.includes(option.id)) row.classList.add("correct-opt");
       else if (checkbox.checked) row.classList.add("wrong-opt");
       const text = multiline(element("span"), option.text);
-      text.prepend(element("strong", "", `${option.id}. `));
       row.append(checkbox, text);
       options.append(row);
     });

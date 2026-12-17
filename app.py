@@ -191,7 +191,7 @@ def render_question_card(question: dict, result: dict | None = None, *, mark_res
         options_html.append(
             f"""<label class="{" ".join(classes)}" id="label-{html.escape(question_id)}-{html.escape(option_id)}">
   <input type="checkbox" name="q-{html.escape(question_id)}" value="{html.escape(option_id)}"{checked}{disabled}>
-  <span><strong>{html.escape(option_id)}.</strong> {text_to_html(option["text"])}</span>
+    <span>{text_to_html(option["text"])}</span>
 </label>"""
         )
     badge = _badge(result["points"], result["mistakes"]) if reveal else ""
